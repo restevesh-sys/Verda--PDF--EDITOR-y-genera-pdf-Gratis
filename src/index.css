@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-signature: "Caveat", cursive;
+
+  --color-alabaster: #F6F7F3;
+  --color-paper: #FFFFFF;
+  --color-surface: #EEF1EA;
+  --color-forest: #496B2E;
+  --color-forest-dark: #385322;
+  --color-forest-soft: #E9F0E2;
+  --color-limeglow: #D4E865;
+  --color-limeglow-hover: #C5DB52;
+  --color-ink: #191E18;
+  --color-sage-muted: #586357;
+  --color-hairline: rgba(25, 30, 24, 0.09);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-alabaster);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(25, 30, 24, 0.16);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(25, 30, 24, 0.3);
+}
+
+/* Subtle drafting grid for canvas background */
+.studio-desk-bg {
+  background-color: rgba(231, 236, 225, 0.88);
+  background-image: radial-gradient(rgba(25, 30, 24, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.stage-snap-grid {
+  background-image:
+    linear-gradient(to right, rgba(73, 107, 46, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(73, 107, 46, 0.09) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Autumn-style falling translucent green leaves (compositor-only) */
+@keyframes leaf-fall-vertical {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--leaf-opacity, 0.28);
+  }
+  88% {
+    opacity: var(--leaf-opacity, 0.28);
+  }
+  100% {
+    transform: translate3d(0, 112vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes leaf-sway-drift {
+  0% {
+    transform: translate3d(0px, 0, 0) rotate(-18deg);
+  }
+  25% {
+    transform: translate3d(28px, 0, 0) rotate(14deg);
+  }
+  50% {
+    transform: translate3d(-18px, 0, 0) rotate(-12deg);
+  }
+  75% {
+    transform: translate3d(22px, 0, 0) rotate(22deg);
+  }
+  100% {
+    transform: translate3d(0px, 0, 0) rotate(-18deg);
+  }
+}
+
+.leaf-fall-track {
+  animation: leaf-fall-vertical var(--fall-duration, 22s) linear infinite;
+  animation-delay: var(--fall-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.leaf-sway-body {
+  animation: leaf-sway-drift var(--sway-duration, 7.5s) ease-in-out infinite;
+  animation-delay: var(--sway-delay, 0s);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf-fall-track,
+  .leaf-sway-body {
+    animation: none !important;
+    opacity: 0.16 !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

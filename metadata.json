@@ -1,0 +1,6 @@
+{
+  "name": "VerdaPDF — Estudio Editorial de PDF y OCR",
+  "description": "Suite orgánica y moderna para editar, crear, firmar, reconocer texto con OCR, unir, dividir y transformar documentos PDF 100% en tu navegador.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
